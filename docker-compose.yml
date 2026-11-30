@@ -1,0 +1,29 @@
+# Bases de datos MySQL 8.4 (una por microservicio)
+services:
+  mysql-estudiantes:
+    image: mysql:8.4
+    container_name: mysql-estudiantes
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: estudiantes_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - estudiantes_data:/var/lib/mysql
+
+  mysql-cursos:
+    image: mysql:8.4
+    container_name: mysql-cursos
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: cursos_db
+    ports:
+      - "3308:3306"
+    volumes:
+      - cursos_data:/var/lib/mysql
+
+volumes:
+  estudiantes_data:
+  cursos_data:
